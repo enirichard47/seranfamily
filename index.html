@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERAN | The Digital Payment Era in Textiles</title>
+    <meta name="description"
+        content="SERAN - Accelerating raw material and tool supply payments, reducing costs, and ensuring secure trade in the global textile industry.">
+
+    <!-- Fonts: Cinzel for luxury headings, Montserrat for clean, minimal body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#D4AF37', /* Classic Luxury Gold */
+                            light: '#F3E5AB',   /* Soft Gold */
+                            dark: '#AA8529',    /* Deep Gold */
+                            glow: 'rgba(212, 175, 55, 0.15)'
+                        },
+                        luxury: {
+                            900: '#111111',
+                            800: '#2A2A2A',
+                            700: '#4A4A4A',
+                            50: '#FAFAFA',
+                            card: 'rgba(255, 255, 255, 0.9)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['Cinzel', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'radial-gradient(circle at top center, rgba(212, 175, 55, 0.08) 0%, rgba(250, 250, 250, 1) 60%)',
+                        'glass': 'linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%)',
+                        'gold-gradient': 'linear-gradient(135deg, #D4AF37 0%, #AA8529 100%)'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% 0' },
+                            '100%': { backgroundPosition: '-200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Subtle Geometric Arabesque-inspired Pattern */
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FAFAFA;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- Background Layer -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 bg-hero-gradient"></div>
+        <div class="absolute inset-0 grid-bg opacity-60"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 p-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-panel !transform-none rounded-2xl px-6 py-4 flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <img src="https://i.imgur.com/l9ggzBn.png" alt="SERAN Logo"
+                        class="h-12 w-12 object-contain group-hover:drop-shadow-[0_0_8px_rgba(212,175,55,0.6)] transition-all duration-300">
+                    <span
+                        class="font-display font-bold text-2xl tracking-widest text-luxury-900 group-hover:text-gold transition-colors">SERAN</span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#mission"
+                        class="text-xs font-semibold uppercase tracking-widest text-luxury-700 hover:text-gold transition-colors relative group">
+                        Mission
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#tokenomics"
+                        class="text-xs font-semibold uppercase tracking-widest text-luxury-700 hover:text-gold transition-colors relative group">
+                        Tokenomics
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#roadmap"
+                        class="text-xs font-semibold uppercase tracking-widest text-luxury-700 hover:text-gold transition-colors relative group">
+                        Roadmap
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#official"
+                        class="text-xs font-semibold uppercase tracking-widest text-luxury-700 hover:text-gold transition-colors relative group">
+                        Official Site
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- CTA -->
+                <div class="flex items-center gap-4">
+                    <a href="https://t.me/+uYKZXXxG4_o4ZDA0" target="_blank"
+                        class="hidden md:flex text-luxury-700 hover:text-gold transition-colors">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://pancakeswap.finance/swap?outputCurrency=0x6d202FFb65eeb967753D48FBF675A109095cd8dC"
+                        target="_blank" class="relative group">
+                        <button
+                            class="relative px-6 py-2.5 bg-luxury-900 rounded-none border border-luxury-900 group-hover:bg-gold group-hover:border-gold transition-all duration-300 flex items-center">
+                            <span class="text-white font-display text-sm tracking-widest">TRADE NOW</span>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-32 pb-20 px-4 z-10">
+        <div class="relative z-10 text-center max-w-4xl mx-auto space-y-10">
+            <!-- Launch Badge -->
+            <div
+                class="inline-flex items-center gap-3 px-6 py-2 border border-gold/40 text-gold text-xs font-semibold tracking-widest uppercase animate-float bg-white/50 backdrop-blur-sm">
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
+                </span>
+                Officially Launched: Join the Foundation
+            </div>
+
+            <h1 class="font-display text-4xl md:text-7xl font-bold leading-tight tracking-tight text-luxury-900">
+                The Digital Payment <br>
+                <span class="text-transparent bg-clip-text bg-gold-gradient">Era in Textiles</span>
+            </h1>
+
+            <p class="text-base md:text-lg text-luxury-700 max-w-2xl mx-auto font-light leading-relaxed">
+                SERAN is an ecosystem token designed to accelerate raw material and tool supply payments, reduce costs,
+                and ensure secure trade in the global textile industry. Combining sectoral experience with blockchain
+                technology.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 pt-8">
+                <!-- Golden Primary Button -->
+                <a href="#trade"
+                    class="group relative px-8 py-4 bg-gold text-white font-display text-sm tracking-widest shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all duration-300">
+                    <div
+                        class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:animate-shimmer">
+                    </div>
+                    <span class="relative flex items-center gap-3">
+                        TRADE SERAN <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </span>
+                </a>
+
+                <!-- Secondary Button -->
+                <a href="https://t.me/+uYKZXXxG4_o4ZDA0" target="_blank"
+                    class="px-8 py-4 border border-luxury-900 text-luxury-900 font-display text-sm tracking-widest hover:bg-luxury-900 hover:text-white transition-all duration-300 flex items-center gap-3 group">
+                    <span>TELEGRAM</span>
+                    <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-gold/20 flex items-center justify-center gap-12">
+                <div class="text-center">
+                    <div class="font-display text-2xl text-luxury-900 font-bold">100%</div>
+                    <div class="text-xs text-luxury-700 tracking-widest uppercase mt-1">Secure</div>
+                </div>
+                <div class="w-px h-10 bg-gold/20"></div>
+                <div class="text-center">
+                    <div class="font-display text-2xl text-luxury-900 font-bold">LOCKED</div>
+                    <div class="text-xs text-luxury-700 tracking-widest uppercase mt-1">Liquidity</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission / About Section -->
+    <section id="mission" class="py-24 px-4 relative z-10 bg-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div class="space-y-8 order-2 md:order-1">
+                <div
+                    class="inline-block px-3 py-1 border border-gold/30 text-gold font-display text-xs tracking-widest uppercase">
+                    The Initiative
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight text-luxury-900">
+                    Signature of Honesty <br><span class="text-gold">on the Blockchain</span>
+                </h2>
+
+                <p class="text-base text-luxury-700 leading-relaxed font-light">
+                    SERAN is not just a digital asset; it is a financial initiative that aims to rebuild the concepts of
+                    "trust" and "transparency" that have been lost in the cryptocurrency ecosystem.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6">
+                    <div
+                        class="p-6 border border-gold/20 bg-luxury-50 hover:bg-white hover:shadow-xl transition-all duration-300">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-gold mb-4"></i>
+                        <h3 class="text-sm font-display font-bold text-luxury-900 mb-2 uppercase tracking-wide">
+                            Sustainable Trust</h3>
+                        <p class="text-xs text-luxury-700 leading-relaxed">Establishing the highest security standards
+                            to protect investor capital.</p>
+                    </div>
+                    <div
+                        class="p-6 border border-gold/20 bg-luxury-50 hover:bg-white hover:shadow-xl transition-all duration-300">
+                        <i data-lucide="eye" class="w-8 h-8 text-gold mb-4"></i>
+                        <h3 class="text-sm font-display font-bold text-luxury-900 mb-2 uppercase tracking-wide">
+                            Transparent Governance</h3>
+                        <p class="text-xs text-luxury-700 leading-relaxed">A flawless, auditable ecosystem sharing every
+                            step honestly.</p>
+                    </div>
+                    <div
+                        class="p-6 border border-gold/20 bg-luxury-50 hover:bg-white hover:shadow-xl transition-all duration-300">
+                        <i data-lucide="globe" class="w-8 h-8 text-gold mb-4"></i>
+                        <h3 class="text-sm font-display font-bold text-luxury-900 mb-2 uppercase tracking-wide">Global
+                            Vision</h3>
+                        <p class="text-xs text-luxury-700 leading-relaxed">Local enthusiasm scaling into global market
+                            acceptance.</p>
+                    </div>
+                    <div
+                        class="p-6 border border-gold/20 bg-luxury-50 hover:bg-white hover:shadow-xl transition-all duration-300">
+                        <i data-lucide="users" class="w-8 h-8 text-gold mb-4"></i>
+                        <h3 class="text-sm font-display font-bold text-luxury-900 mb-2 uppercase tracking-wide">
+                            Community Growth</h3>
+                        <p class="text-xs text-luxury-700 leading-relaxed">Investors are partners. Profits and growth
+                            are shared fairly.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative group perspective-1000 order-1 md:order-2 flex justify-center">
+                <!-- Abstract luxury representation instead of a specific image to maintain extreme minimalistic high-end feel -->
+                <div
+                    class="w-full max-w-md aspect-square rounded-full border border-gold/30 flex items-center justify-center relative bg-gradient-to-tr from-luxury-50 to-white shadow-2xl overflow-hidden">
+                    <div class="absolute inset-0 bg-hero-gradient animate-pulse-slow"></div>
+                    <img src="lopee.png" alt="SERAN Logo Large"
+                        class="w1/2 h1/2 object-contain relative z-10 drop-shadow-lg">
+
+                    <div class="absolute -bottom-12 -right-12 glass-panel p-4 flex items-center gap-3 z-20">
+                        <div
+                            class="w-10 h-10 bg-gold/10 flex items-center justify-center text-gold border border-gold/30">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-luxury-700 uppercase tracking-widest">Smart Contract</div>
+                            <div class="text-sm font-display font-bold text-luxury-900">VERIFIED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trade / Participate Section -->
+    <section id="trade" class="py-24 px-4 relative z-10 bg-luxury-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-4 text-luxury-900">Trade SERAN Live</h2>
+                <p class="text-luxury-700 text-sm tracking-wide">Real Trade, Strong Infrastructure.</p>
+            </div>
+
+            <div
+                class="bg-white border border-gold/30 p-8 md:p-12 shadow-[0_10px_40px_rgba(212,175,55,0.05)] relative overflow-hidden">
+                <!-- Decorative element -->
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-gold/5 -translate-y-1/2 translate-x-1/2 rounded-full blur-2xl">
+                </div>
+
+                <div class="relative z-10 space-y-10">
+                    <!-- Address Box -->
+                    <div class="bg-luxury-50 p-6 md:p-8 border border-gold/20 relative group/box">
+                        <label
+                            class="text-xs text-gold font-display font-bold uppercase tracking-widest mb-4 block text-left">Official
+                            Token Address (BSC)</label>
+
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div
+                                class="flex-1 bg-white border border-luxury-200 px-5 py-4 font-mono text-sm md:text-base text-luxury-900 break-all flex items-center shadow-inner">
+                                <span id="wallet-address"
+                                    class="select-all">0x6d202FFb65eeb967753D48FBF675A109095cd8dC</span>
+                            </div>
+                            <button onclick="copyToClipboard('0x6d202FFb65eeb967753D48FBF675A109095cd8dC')"
+                                class="bg-luxury-900 hover:bg-gold text-white font-display text-sm tracking-widest py-4 px-8 transition-all duration-300 flex items-center justify-center gap-3 shrink-0">
+                                <span id="copy-text">COPY</span>
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <p id="copy-feedback"
+                            class="text-gold text-xs font-bold mt-4 flex items-center gap-2 opacity-0 transition-opacity">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Address copied to clipboard
+                        </p>
+                    </div>
+
+                    <div
+                        class="flex items-center justify-center gap-4 text-luxury-700 text-xs font-display tracking-widest">
+                        <span class="h-px w-12 bg-gold/30"></span>
+                        PANCAKESWAP DIRECT
+                        <span class="h-px w-12 bg-gold/30"></span>
+                    </div>
+
+                    <a href="https://pancakeswap.finance/swap?outputCurrency=0x6d202FFb65eeb967753D48FBF675A109095cd8dC"
+                        target="_blank"
+                        class="block w-full bg-gold hover:bg-gold-dark text-white font-display font-bold tracking-widest py-5 text-center transition-all duration-300 shadow-lg relative overflow-hidden group">
+                        <span class="relative z-10 flex items-center justify-center gap-3">
+                            BUY ON PANCAKESWAP <i data-lucide="arrow-up-right"
+                                class="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DexScreener Live Chart Section -->
+    <section id="chart"
+        class="py-24 px-4 relative z-10 bg-luxury-900 border-y border-gold/20 shadow-[inset_0_0_80px_rgba(0,0,0,0.8)] overflow-hidden">
+        <!-- Ambient Glow -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gold/5 blur-[100px] rounded-full pointer-events-none">
+        </div>
+        <div class="absolute inset-0 grid-bg opacity-10"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-4 text-white">Live <span
+                        class="text-transparent bg-clip-text bg-gold-gradient">Market Data</span></h2>
+                <p class="text-luxury-50/70 text-sm tracking-widest uppercase font-light">Real-time Performance Metrics
+                </p>
+            </div>
+
+            <div
+                class="glass-panel !bg-black/40 !border-gold/30 p-2 md:p-4 rounded-xl shadow-[0_0_50px_rgba(212,175,55,0.1)] relative">
+                <style>
+                    #dexscreener-embed {
+                        position: relative;
+                        width: 100%;
+                        padding-bottom: 125%;
+                    }
+
+                    @media(min-width:1400px) {
+                        #dexscreener-embed {
+                            padding-bottom: 65%;
+                        }
+                    }
+
+                    #dexscreener-embed iframe {
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        top: 0;
+                        left: 0;
+                        border: 0;
+                        border-radius: 0.5rem;
+                    }
+                </style>
+                <div id="dexscreener-embed"><iframe
+                        src="https://dexscreener.com/bsc/0x528B47415BFea0205d0bE77Bac7492aCf1Cf16F5?embed=1&loadChartSettings=0&chartLeftToolbar=0&chartDefaultOnMobile=1&chartTheme=dark&theme=dark&chartStyle=0&chartType=usd&interval=15"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section id="tokenomics" class="py-24 px-4 relative z-10 border-t border-gold/10 bg-white">
+        <div class="max-w-6xl mx-auto relative">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-luxury-900">Tokenomics</h2>
+                <p class="mt-4 text-luxury-700">Structured for sustainability and growth.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="p-8 bg-luxury-50 border border-gold/20 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-gold mb-2"><i data-lucide="coins" class="w-6 h-6 mx-auto"></i></div>
+                    <div class="font-display text-xl font-bold text-luxury-900 mb-1">10M SERAN</div>
+                    <div class="text-xs text-luxury-700 tracking-widest uppercase">Presale Rate (1 BNB)</div>
+                </div>
+                <div
+                    class="p-8 bg-luxury-50 border border-gold/20 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-gold mb-2"><i data-lucide="bar-chart-2" class="w-6 h-6 mx-auto"></i></div>
+                    <div class="font-display text-xl font-bold text-luxury-900 mb-1">9M SERAN</div>
+                    <div class="text-xs text-luxury-700 tracking-widest uppercase">Listing Rate (1 BNB)</div>
+                </div>
+                <div
+                    class="p-8 bg-luxury-50 border border-gold/20 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-gold mb-2"><i data-lucide="droplet" class="w-6 h-6 mx-auto"></i></div>
+                    <div class="font-display text-xl font-bold text-luxury-900 mb-1">50%</div>
+                    <div class="text-xs text-luxury-700 tracking-widest uppercase">Liquidity</div>
+                </div>
+                <div
+                    class="p-8 bg-luxury-50 border border-gold/20 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-gold mb-2"><i data-lucide="lock" class="w-6 h-6 mx-auto"></i></div>
+                    <div class="font-display text-xl font-bold text-luxury-900 mb-1">365 Days</div>
+                    <div class="text-xs text-luxury-700 tracking-widest uppercase">Liquidity Lockup</div>
+                </div>
+            </div>
+
+            <div
+                class="mt-8 p-6 bg-white border border-gold/20 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-sm font-mono text-luxury-700 break-all">
+                    <span class="font-bold text-luxury-900">CA:</span> 0x41a820c362d16B4E51DB9b548eD06fD47582216b
+                </div>
+                <a href="https://pancakeswap.finance" target="_blank"
+                    class="text-xs font-display tracking-widest text-gold hover:text-luxury-900 transition-colors uppercase border-b border-gold pb-1">
+                    Trade on PancakeSwap
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="py-24 px-4 relative bg-luxury-50 border-y border-gold/10">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-20 space-y-4">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-luxury-900">Strategic Roadmap</h2>
+                <div
+                    class="inline-block px-3 py-1 border border-gold/30 text-gold font-display text-xs tracking-widest uppercase">
+                    Planned for long-term investors
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Phase 1 -->
+                <div
+                    class="bg-white p-8 border-t-4 border-t-luxury-200 hover:border-t-gold transition-all duration-500 shadow-sm relative">
+                    <div class="text-xs text-gold font-display font-bold mb-4 tracking-widest uppercase">Phase 1</div>
+                    <h3 class="text-xl font-display font-bold text-luxury-900 mb-4">Foundation</h3>
+                    <p class="text-sm text-luxury-700 font-light leading-relaxed">
+                        Launch of SERAN on BSC, liquidity lock, and building a strong community of textile industry
+                        pioneers.
+                    </p>
+                </div>
+
+                <!-- Phase 2 -->
+                <div
+                    class="bg-white p-8 border-t-4 border-t-luxury-200 hover:border-t-gold transition-all duration-500 shadow-sm relative md:translate-y-8">
+                    <div class="text-xs text-gold font-display font-bold mb-4 tracking-widest uppercase">Phase 2</div>
+                    <h3 class="text-xl font-display font-bold text-luxury-900 mb-4">Integration</h3>
+                    <p class="text-sm text-luxury-700 font-light leading-relaxed">
+                        Pilot usage of SERAN Token for payments in textile factories and expanding local partnerships.
+                    </p>
+                </div>
+
+                <!-- Phase 3 -->
+                <div
+                    class="bg-white p-8 border-t-4 border-t-luxury-200 hover:border-t-gold transition-all duration-500 shadow-sm relative">
+                    <div class="text-xs text-gold font-display font-bold mb-4 tracking-widest uppercase">Phase 3</div>
+                    <h3 class="text-xl font-display font-bold text-luxury-900 mb-4">Global Trade</h3>
+                    <p class="text-sm text-luxury-700 font-light leading-relaxed">
+                        International exchange listings and using SERAN as a cross-border payment tool for global
+                        textile exports.
+                    </p>
+                </div>
+
+                <!-- Phase 4 -->
+                <div
+                    class="bg-white p-8 border-t-4 border-t-luxury-200 hover:border-t-gold transition-all duration-500 shadow-sm relative md:translate-y-8">
+                    <div class="text-xs text-gold font-display font-bold mb-4 tracking-widest uppercase">Phase 4</div>
+                    <h3 class="text-xl font-display font-bold text-luxury-900 mb-4">Technology</h3>
+                    <p class="text-sm text-luxury-700 font-light leading-relaxed">
+                        Integrating NFT product certification and smart contract-based supply chain management for the
+                        future of textile.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Official Website Callout -->
+    <section id="official"
+        class="py-32 px-4 bg-luxury-900 text-center relative overflow-hidden border-y border-gold/20 shadow-[inset_0_0_100px_rgba(0,0,0,0.5)]">
+        <!-- Luxury Ambient Glow -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-[500px] bg-gold/10 blur-[120px] rounded-full pointer-events-none">
+        </div>
+        <div class="absolute inset-0 grid-bg opacity-10"></div>
+
+        <div class="max-w-3xl mx-auto relative z-10">
+            <div
+                class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gold/10 border border-gold/40 mb-8 shadow-[0_0_30px_rgba(212,175,55,0.2)] animate-float">
+                <i data-lucide="building" class="w-10 h-10 text-gold"></i>
+            </div>
+
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6 tracking-wide">
+                Corporate <span class="text-transparent bg-clip-text bg-gold-gradient">Information</span>
+            </h2>
+
+            <p class="text-luxury-50/80 mb-12 font-light leading-relaxed text-lg max-w-2xl mx-auto">
+                For comprehensive details regarding our corporate structure, team, and broader business ecosystem,
+                please visit our dedicated corporate portal.
+            </p>
+
+            <a href="https://sites.google.com/view/seran-core-team/ana-sayfa" target="_blank"
+                class="group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-gold text-white font-display font-bold tracking-widest text-sm shadow-[0_0_30px_rgba(212,175,55,0.3)] hover:shadow-[0_0_60px_rgba(212,175,55,0.6)] transition-all duration-500 hover:-translate-y-2 overflow-hidden">
+                <div
+                    class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-shimmer">
+                </div>
+                <span class="relative z-10 flex items-center gap-3">
+                    VISIT OFFICIAL WEBSITE <i data-lucide="external-link"
+                        class="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-4">
+                <img src="https://i.imgur.com/l9ggzBn.png" alt="SERAN Logo"
+                    class="w-10 h-10 object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all">
+                <div>
+                    <span class="font-display font-bold text-xl block leading-none text-luxury-900">SERAN</span>
+                    <span class="text-[10px] text-luxury-700 uppercase tracking-widest">Global Textile Trade</span>
+                </div>
+            </div>
+
+            <div class="text-luxury-700 text-xs font-light uppercase tracking-widest">
+                &copy; 2026 SERAN CORE TEAM. All rights reserved.
+            </div>
+
+            <div class="flex gap-6">
+                <a href="https://x.com/LahmacunT84078" target="_blank"
+                    class="text-luxury-700 hover:text-gold transition-colors">
+                    <i data-lucide="twitter" class="w-5 h-5"></i>
+                </a>
+                <a href="https://t.me/+uYKZXXxG4_o4ZDA0" target="_blank"
+                    class="text-luxury-700 hover:text-gold transition-colors">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Scroll Reveal Animation Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dynamically add reveal classes to avoid HTML clutter
+            const elementsToReveal = document.querySelectorAll(
+                'section h1, section h2, section p, .grid > div, .glass-panel, #presale .bg-white, #official .max-w-3xl > *'
+            );
+
+            elementsToReveal.forEach((el) => {
+                el.classList.add('reveal');
+
+                // Add staggered delays for grid items
+                if (el.parentElement.classList.contains('grid')) {
+                    const childIndex = Array.from(el.parentElement.children).indexOf(el);
+                    const delay = (childIndex % 4) * 100;
+                    if (delay === 100) el.classList.add('delay-100');
+                    if (delay === 200) el.classList.add('delay-200');
+                    if (delay === 300) el.classList.add('delay-300');
+                }
+            });
+
+            // Intersection Observer to trigger animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Run once
+                    }
+                });
+            }, observerOptions);
+
+            elementsToReveal.forEach(el => observer.observe(el));
+        });
+
+        // Clipboard Functionality using fallback for iframe compatibility
+        function copyToClipboard(address) {
+            // Create hidden text area
+            const textArea = document.createElement("textarea");
+            textArea.value = address;
+
+            // Avoid scrolling to bottom in some browsers
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    const feedback = document.getElementById('copy-feedback');
+                    const copyText = document.getElementById('copy-text');
+
+                    if (feedback) feedback.style.opacity = '1';
+                    if (copyText) copyText.innerText = "COPIED";
+
+                    setTimeout(() => {
+                        if (feedback) feedback.style.opacity = '0';
+                        if (copyText) copyText.innerText = "COPY";
+                    }, 3000);
+                } else {
+                    console.error('Fallback: Copying text command was unsuccessful');
+                }
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+
+            // Cleanup
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+
+</html>
